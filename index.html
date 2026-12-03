@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dallas Chiropractic | Dr. Zarghami, DC</title>
+<meta name="description" content="Chiropractic care in Dallas, TX. Spinal adjustments, back and neck pain relief, sports injury and auto accident care.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1c2430; --muted:#5b6573; --navy:#1f2f46; --accent:#b8864b;
+    --bg:#faf8f5; --card:#ffffff; --line:#e7e2da;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:17px}
+  h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.15;color:var(--navy)}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:10;background:rgba(250,248,245,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .brand{font-family:Fraunces,Georgia,serif;font-size:1.25rem;font-weight:600;color:var(--navy);text-decoration:none}
+  .brand span{color:var(--accent)}
+  nav a{text-decoration:none;color:var(--muted);font-weight:500;font-size:.95rem;margin-left:28px}
+  nav a:hover{color:var(--navy)}
+  .btn{display:inline-block;background:var(--navy);color:#fff !important;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:600;font-size:.95rem}
+  .btn:hover{background:#2c4263}
+  .btn.ghost{background:transparent;color:var(--navy) !important;border:1.5px solid var(--navy)}
+
+  /* Hero / About */
+  .hero{padding:72px 0 88px}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center}
+  .eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:.78rem;font-weight:600;color:var(--accent);margin-bottom:16px}
+  .hero h1{font-size:clamp(2.2rem,4.5vw,3.4rem);margin-bottom:22px}
+  .hero p.lead{font-size:1.12rem;color:var(--muted);margin-bottom:18px;max-width:34em}
+  .creds{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0 32px}
+  .creds li{list-style:none;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:.88rem;color:var(--navy);font-weight:500}
+  .actions{display:flex;gap:12px;flex-wrap:wrap}
+  .portrait{position:relative}
+  .portrait img{width:100%;display:block;border-radius:18px;aspect-ratio:4/5;object-fit:cover;box-shadow:0 30px 60px -30px rgba(31,47,70,.45)}
+  .portrait::before{content:"";position:absolute;inset:22px -22px -22px 22px;border:2px solid var(--accent);border-radius:18px;z-index:-1}
+
+  /* Work injury / QME */
+  section.qme{padding:80px 0;border-top:1px solid var(--line)}
+  .qme-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+  .qme h2{font-size:clamp(1.8rem,3vw,2.4rem)}
+  .qme-text p{color:var(--muted);margin-bottom:16px}
+  .qme-points{list-style:none;margin-top:22px;border-top:1px solid var(--line)}
+  .qme-points li{padding:12px 0 12px 28px;border-bottom:1px solid var(--line);position:relative;font-weight:500;color:var(--navy)}
+  .qme-points li::before{content:"";position:absolute;left:4px;top:21px;width:10px;height:10px;border-radius:50%;background:var(--accent)}
+
+  /* Treatments */
+  section.treatments{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:88px 0}
+  .section-head{max-width:640px;margin-bottom:48px}
+  .section-head h2{font-size:clamp(1.8rem,3vw,2.4rem);margin-bottom:12px}
+  .section-head p{color:var(--muted)}
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .card{border:1px solid var(--line);border-radius:14px;padding:28px;background:var(--bg);transition:transform .2s,box-shadow .2s}
+  .card:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px rgba(31,47,70,.35)}
+  .num{font-family:Fraunces,Georgia,serif;color:var(--accent);font-size:.95rem;font-weight:600;margin-bottom:10px}
+  .card h3{font-size:1.25rem;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:.96rem}
+
+  /* Contact placeholder */
+  section.contact{padding:80px 0}
+  .contact-box{background:var(--navy);color:#e9edf3;border-radius:20px;padding:48px;display:flex;justify-content:space-between;align-items:center;gap:32px;flex-wrap:wrap}
+  .contact-box h2{color:#fff;font-size:1.9rem;margin-bottom:8px}
+  .contact-box p{color:#c6cfdb}
+  .contact-box .btn{background:var(--accent)}
+  .contact-box .btn:hover{background:#a37440}
+
+  footer{padding:28px 0 40px;color:var(--muted);font-size:.88rem;text-align:center}
+
+  @media (max-width:860px){
+    nav a:not(.btn){display:none}
+    .hero{padding:40px 0 64px}
+    .hero-grid{grid-template-columns:1fr;gap:44px}
+    .portrait{max-width:420px;margin:0 auto 0 0}
+    .grid{grid-template-columns:1fr 1fr}
+    .qme-grid{grid-template-columns:1fr;gap:20px}
+  }
+  @media (max-width:560px){
+    .grid{grid-template-columns:1fr}
+    .contact-box{padding:32px}
+    .portrait::before{inset:14px -14px -14px 14px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">Dallas<span>Chiros</span></a>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#work-injury">Work Injuries</a>
+      <a href="#treatments">Treatments</a>
+      <a class="btn" href="#contact">Book a Visit</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ABOUT -->
+  <section class="hero" id="about">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Chiropractic Care · Dallas, Texas</p>
+        <h1>Dr. Zarghami, DC</h1>
+        <p class="lead">I help people in Dallas move better, feel better, and get back to the things they enjoy. Every visit starts with listening: understanding where it hurts, how it started, and what you want to get back to.</p>
+        <p class="lead">My approach combines precise chiropractic adjustments with soft-tissue work and simple at-home exercises, so relief lasts beyond the appointment. Whether it's a stiff back from long workdays, a sports injury, or recovery after an accident, we'll build a plan that fits your life.</p>
+        <ul class="creds">
+          <li>Doctor of Chiropractic</li>
+          <li>10 years in practice</li>
+          <li>California QME</li>
+          <li>Licensed in Texas</li>
+        </ul>
+        <div class="actions">
+          <a class="btn" href="#contact">Book a Visit</a>
+          <a class="btn ghost" href="#treatments">View Treatments</a>
+        </div>
+      </div>
+      <div class="portrait">
+        <img src="photo.jpg" alt="Portrait of Dr. Zarghami, chiropractor in Dallas">
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK INJURY / QME -->
+  <section class="qme" id="work-injury">
+    <div class="wrap qme-grid">
+      <div>
+        <p class="eyebrow">Injured Workers</p>
+        <h2>Experience as a California Qualified Medical Evaluator</h2>
+      </div>
+      <div class="qme-text">
+        <p>As a California-certified Qualified Medical Evaluator (QME), I have worked within one of the most demanding workers' compensation systems in the country, evaluating injured workers and preparing detailed medical-legal reports on their injuries, treatment needs, and recovery.</p>
+        <p>That experience shapes how I care for injured workers here in Texas: thorough examinations, evidence-based treatment protocols, and clear, accurate documentation. My goal is to help you recover and return to work safely, while giving employers, adjusters, and attorneys the clear medical picture they need.</p>
+        <ul class="qme-points">
+          <li>Thorough injury evaluation and documentation</li>
+          <li>Evidence-based treatment and return-to-work planning</li>
+          <li>Clear communication with all parties on your case</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- TREATMENTS -->
+  <section class="treatments" id="treatments">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">What We Treat</p>
+        <h2>Treatments Offered</h2>
+        <p>Care tailored to you, from a single adjustment to a full recovery plan.</p>
+      </div>
+      <div class="grid">
+        <div class="card"><div class="num">01</div><h3>Spinal Adjustments</h3><p>Gentle, targeted adjustments to restore alignment, improve mobility, and reduce pain.</p></div>
+        <div class="card"><div class="num">02</div><h3>Back &amp; Neck Pain Relief</h3><p>Care for lower back pain, stiff necks, sciatica, and discomfort from desk work.</p></div>
+        <div class="card"><div class="num">03</div><h3>Headache &amp; Migraine Care</h3><p>Addressing tension in the neck and upper back that often drives recurring headaches.</p></div>
+        <div class="card"><div class="num">04</div><h3>Sports Injury Care</h3><p>Treatment and recovery support for strains, sprains, and overuse injuries.</p></div>
+        <div class="card"><div class="num">05</div><h3>Auto Accident &amp; Whiplash</h3><p>Evaluation and care after car accidents, including whiplash and soft-tissue injuries.</p></div>
+        <div class="card"><div class="num">06</div><h3>Soft Tissue Therapy</h3><p>Hands-on muscle work to release tightness and speed healing alongside adjustments.</p></div>
+        <div class="card"><div class="num">07</div><h3>Posture Correction</h3><p>Assessment and exercises to correct posture habits from screens, sitting, and lifting.</p></div>
+        <div class="card"><div class="num">08</div><h3>Work Injury Care</h3><p>Evaluation and treatment for on-the-job injuries, with clear documentation for your case.</p></div>
+        <div class="card"><div class="num">09</div><h3>Rehab &amp; Mobility Exercises</h3><p>Personalized stretches and strengthening so your progress lasts between visits.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT (clinic info to be added) -->
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div class="contact-box">
+        <div>
+          <h2>Ready to feel better?</h2>
+          <p>Clinic address, hours, and booking details coming soon.</p>
+        </div>
+        <a class="btn" href="mailto:dallaschiros@gmail.com">dallaschiros@gmail.com</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© <span id="yr">2026</span> DallasChiros.com · Dallas, Texas</div>
+</footer>
+<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+</body>
+</html>
